@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  devops-agent:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    environment:
+      AZP_URL: "https://dev.azure.com/${AZP_ORG:-your-org}"
+      AZP_POOL: "${AZP_POOL:-Default}"
+      AZP_TOKEN: "${AZP_TOKEN:?AZP_TOKEN is required}"
+      AZP_WORK: "/azp/_work"
+    volumes:
+      - ./_work:/azp/_work
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
